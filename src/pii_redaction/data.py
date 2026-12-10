@@ -140,7 +140,9 @@ def write_splits(
         "train_sample_size": len(splits["train"]),
         "validation_sample_size": len(splits["validation"]),
         "test_sample_size": len(splits["test"]),
-        "record_ids": {name: split["record_id"] for name, split in splits.items()},
+        "record_ids": {
+            name: list(split["record_id"]) for name, split in splits.items()
+        },
     }
     (output_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
